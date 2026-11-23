@@ -1,86 +1,27 @@
-# Magento 2 Profiler Module #
+# Mirasvit Profiler for Magento 2 (archived free module, 1.x)
 
-## Installation
+> **This repository is archived and no longer maintained.**
+> It holds the old free `mirasvit/module-profiler` package. Its last release was 1.0.8 in October 2020. It doesn't support current Magento and PHP versions and receives no security fixes, so we don't recommend installing it on a live store.
+>
+> There is no replacement Mirasvit product for this module.
 
-Log in to the Magento server, go to your Magento install dir and run these commands:
-```
-composer require mirasvit/module-profiler
+## Still running this module?
 
-php -f bin/magento module:enable Mirasvit_Profiler
-php -f bin/magento setup:upgrade
-php -f bin/magento mirasvit:profiler:enable
-```
-
-## Usage
+This was a development tool. Its profile pages are served from the storefront at `/profiler/` and show recorded request data, so don't keep it on a store that is reachable from the internet. To remove it:
 
 ```
-php -f bin/magento mirasvit:profiler:enable # Enable profiler
-php -f bin/magento mirasvit:profiler:disable # Disable profiler
-php -f bin/magento mirasvit:profiler:status # Current status
-php -f bin/magento mirasvit:profiler:allow-ips 127.0.0.1 192.268.22.11 # Allow only specified IPs
-php -f bin/magento mirasvit:profiler:allow-ips --none # Remove IP restriction
+php bin/magento mirasvit:profiler:disable
+php bin/magento module:disable Mirasvit_Profiler
+composer remove mirasvit/module-profiler
+php bin/magento setup:upgrade
+rm -rf var/profiler
 ```
 
-## Demo
-[http://profiler.m2.mirasvit.com/](http://profiler.m2.mirasvit.com/)
+If you added `SetEnv MAGE_PROFILER ...` to `.htaccess` or your server config for this module, remove that line as well.
 
-[http://profiler.m2.mirasvit.com/profiler/profile/index/](http://profiler.m2.mirasvit.com/profiler/profile/index/)
+## About this repository
 
-## Screenshots
-### Magento 2 Code Profiler and Database Profiler
-![](http://mirasvit.com/media/profiler/v2.png)
-
-
-## Licence
-[Open Software License (OSL 3.0)](http://opensource.org/licenses/osl-3.0.php)
-
-## 1.0.8
-*(2020-10-08)
-#### Improvements
-* M2.4
-
----
-
-## 1.0.6
-*(2017-09-28)*
-
-#### Improvements
-* M2.2
-
-#### Fixed
-* Issue #20
-
----
-
-## 1.0.5
-*(2017-09-07)* 
-
-* PHP 5.6.x
-
----
-
-## 1.0.3, 1.0.4
-*(2017-09-06)* 
-
-* Issues with less compilation
-
----
-
-## 1.0.2
-*(2017-09-05)* 
-
-* Significant changes in UI
-
----
-
-## 1.0.1
-*(2017-03-30)* 
-
-* Improve styles load mechanism
-
----
-
-## 1.0.0
-*(2017-03-30)* 
-
-* Initial release
+- Package: `mirasvit/module-profiler` (marked as abandoned on [Packagist](https://packagist.org/packages/mirasvit/module-profiler))
+- Last release: 1.0.8, October 2020 ([changelog](CHANGELOG.md))
+- License: OSL-3.0 (applies to the code in this repository only)
+- The demo store and issue tracker of this module are no longer maintained.
